@@ -1,7 +1,6 @@
 package tn.esprit.autoloc.service;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.Utils;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
@@ -72,11 +71,9 @@ public class BasicAgenceServiceImpl implements IAgenceService {
         return false; // à implémenter (ex: via un repository de véhicules)
     }
 
-    // ===== MÉTHODE MANQUANTE (cause de l'erreur) =====
     @Override
     public String simuler(Agence agence, int nbJours, VehiculeOffre offre) {
-        // TODO: logique de simulation
-        return "";
+        return "Simulation non disponible pour cette implémentation basique.";
     }
 
     @Override

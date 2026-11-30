@@ -12,13 +12,22 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Q15 – Anomalie POJO désactivée :
+ * @EqualsAndHashCode(onlyExplicitlyIncluded = true) + @EqualsAndHashCode.Include sur l'id
+ * évite que Lombok génère des equals/hashCode incluant les collections JPA lazy
+ * (risque de LazyInitializationException et de StackOverflowError).
+ */
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Agence {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @EqualsAndHashCode.Include
     private Long idAgence;
 
     private String nom;
@@ -32,13 +41,11 @@ public class Agence {
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
     @JsonIgnoreProperties("agence")
     @ToString.Exclude
-    @EqualsAndHashCode.Exclude
     private Set<Vehicule> vehicules;
 
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     @JsonIgnoreProperties("agence")
     @ToString.Exclude
-    @EqualsAndHashCode.Exclude
     private List<Employe> employes = new ArrayList<>();
 
     // champ entier mappé

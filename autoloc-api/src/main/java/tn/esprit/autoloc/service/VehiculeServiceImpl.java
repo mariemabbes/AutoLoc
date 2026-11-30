@@ -83,7 +83,8 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
     @Override
     public Vehicule affecte(long id, long idAgence) {
         Vehicule vehicule = findById(id);
-        vehicule.setAgence(null);
+        vehicule.setAgence(agenceRepository.findById(idAgence)
+                .orElseThrow(() -> new ResourceNotFoundException("Agence", String.valueOf(idAgence))));
         return vehicule;
     }
 

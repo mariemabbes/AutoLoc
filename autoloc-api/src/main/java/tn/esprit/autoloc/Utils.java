@@ -1,10 +1,14 @@
 package tn.esprit.autoloc;
 
-public class Utils {
-    public static boolean isNotEmpty(String str) {
+public final class Utils {
 
-            return str != null && !str.trim().isEmpty();
-        }
-
+    private Utils() {
+        // Classe utilitaire — instanciation interdite
     }
+
+    public static boolean isNotEmpty(String str) {
+        return str != null && !str.trim().isEmpty();
+    }
+
+}
 

@@ -2,7 +2,6 @@ package tn.esprit.autoloc.service;
 
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Paiement;
-import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.IPaiementRepository;
 
 @Service
@@ -29,7 +28,8 @@ public class PaiementServiceImpl extends GenericServiceImpl<Paiement, Long> impl
 
     @Override
     public boolean check(Paiement paiement, boolean isNew) {
-        return true;
+        // Paiement est en lecture seule : aucune validation à effectuer
+        return paiement != null;
     }
 
     @Override

@@ -1,6 +1,11 @@
 package tn.esprit.autoloc.io;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class RapportConsoleDecorator implements IRapport {
+
+    private static final Logger logger = LoggerFactory.getLogger(RapportConsoleDecorator.class);
 
     private final IRapport rapport;
 
@@ -10,7 +15,7 @@ public class RapportConsoleDecorator implements IRapport {
 
     @Override
     public void ecrireEntete(String entete) {
-        System.out.println(entete);   // l'en-tête va sur la console
+        logger.info(entete);   // l'en-tête va sur la console
     }
 
     @Override

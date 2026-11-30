@@ -2,14 +2,15 @@ package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.autoloc.domain.Equipement;
-import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.VehiculeRequest;
 import tn.esprit.autoloc.service.IVehiculeService;
+import tn.esprit.autoloc.web.dto.VehiculeDto;
+import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
 import java.util.List;
 
@@ -20,50 +21,43 @@ import java.util.List;
 public class VehiculeController {
 
     private final IVehiculeService vehiculeService;
+    private final VehiculeMapper vehiculeMapper;
 
     @Operation(summary = "Lister les véhicules")
     @GetMapping
-    public List<Vehicule> findAll() {
-        return vehiculeService.findAll();
+    public List<VehiculeDto> findAll() {
+        return vehiculeMapper.toDtoList(vehiculeService.findAll());
     }
 
     @Operation(summary = "Consulter un véhicule")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Véhicule trouvé"),
-            @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
-    })
+    @ApiResponse(responseCode = "200", description = "Véhicule trouvé")
+    @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
     @GetMapping("/{id}")
-    public Vehicule findById(@PathVariable Long id) {
-        return vehiculeService.findById(id);
+    public VehiculeDto findById(@PathVariable Long id) {
+        return vehiculeMapper.toDto(vehiculeService.findById(id));
     }
 
     @Operation(summary = "Ajouter un véhicule")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Véhicule créé"),
-            @ApiResponse(responseCode = "400", description = "Données invalides")
-    })
+    @ApiResponse(responseCode = "201", description = "Véhicule créé")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Vehicule create(@RequestBody Vehicule vehicule) {
-        return vehiculeService.create(vehicule);
+    public VehiculeDto create(@Valid @RequestBody VehiculeRequest request) {
+        return vehiculeMapper.toDto(vehiculeService.create(request.toEntity()));
     }
 
     @Operation(summary = "Modifier un véhicule")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Véhicule modifié"),
-            @ApiResponse(responseCode = "400", description = "Données invalides"),
-            @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
-    })
+    @ApiResponse(responseCode = "200", description = "Véhicule modifié")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
+    @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
     @PutMapping("/{id}")
-    public Vehicule update(@PathVariable Long id, @RequestBody Vehicule vehicule) {
-        return vehiculeService.update(id, vehicule);
+    public VehiculeDto update(@PathVariable Long id, @Valid @RequestBody VehiculeRequest request) {
+        return vehiculeMapper.toDto(vehiculeService.update(id, request.toEntity()));
     }
 
     @Operation(summary = "Supprimer un véhicule")
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Véhicule supprimé"),
-            @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
-    })
+    @ApiResponse(responseCode = "204", description = "Véhicule supprimé")
+    @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
@@ -72,20 +66,20 @@ public class VehiculeController {
 
 
     @PutMapping("/desaffecte/{id}")
-    public Vehicule desaffecte(@PathVariable Long id) {
-        return vehiculeService.desaffecte(id);
+    public VehiculeDto desaffecte(@PathVariable Long id) {
+        return vehiculeMapper.toDto(vehiculeService.desaffecte(id));
     }
 
 
     @PutMapping("/affecte/{id}/{idAgence}")
-    public Vehicule affecte(@PathVariable Long id, @PathVariable Long idAgence ) {
-        return vehiculeService.affecte(id,  idAgence);
+    public VehiculeDto affecte(@PathVariable Long id, @PathVariable Long idAgence ) {
+        return vehiculeMapper.toDto(vehiculeService.affecte(id,  idAgence));
     }
 
     @PutMapping("/ajoute-equipement/{id}/{idEquipement}")
-    public Vehicule ajouteEquipement(@PathVariable Long id,
+    public VehiculeDto ajouteEquipement(@PathVariable Long id,
                                      @PathVariable Long idEquipement) {
-        return vehiculeService.ajouteEquipement(id, idEquipement);
+        return vehiculeMapper.toDto(vehiculeService.ajouteEquipement(id, idEquipement));
     }
 
 
