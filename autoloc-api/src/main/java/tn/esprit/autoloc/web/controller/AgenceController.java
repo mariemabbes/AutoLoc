@@ -70,4 +70,13 @@ public class AgenceController {
     public AgenceDto updateAvecEmployes(@PathVariable Long id, @RequestBody AgenceAvecEmployesRequest request) {
         return agenceMapper.toDto(agenceService.updateAvecEmployes(id, request.toEntity()));
     }
+    @PostMapping("/findByNom")
+    public AgenceDto findByNom(@RequestParam String nom) {
+        return agenceMapper.toDto(agenceService.findByNom(nom));
+    }
+
+    @PostMapping("/findByAdresse")
+    public List<AgenceDto> findByAdresse(@RequestParam String adresse) {
+        return agenceMapper.toDtoList(agenceService.findByAdresseContaining(adresse));
+    }
 }

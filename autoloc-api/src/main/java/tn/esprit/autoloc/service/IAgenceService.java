@@ -3,6 +3,8 @@ package tn.esprit.autoloc.service;
 import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
 
+import java.util.List;
+
 public interface IAgenceService extends IGenericService<Agence, Long> {
 
     boolean hasVehicules(Long id);
@@ -10,4 +12,6 @@ public interface IAgenceService extends IGenericService<Agence, Long> {
     String simuler(Agence agence, int nbJours, VehiculeOffre offre);
 
     Agence updateAvecEmployes(Long id, Agence agence);
+    Agence findByNom(String nom);
+    List<Agence> findByAdresseContaining(String adresse);
 }

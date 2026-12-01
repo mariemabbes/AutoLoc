@@ -14,6 +14,8 @@ import tn.esprit.autoloc.web.mapper.VehiculeMapper;
 
 import java.util.List;
 
+import java.math.BigDecimal;
+
 @RestController
 @RequestMapping("/vehicules")
 @RequiredArgsConstructor
@@ -80,6 +82,11 @@ public class VehiculeController {
     public VehiculeDto ajouteEquipement(@PathVariable Long id,
                                      @PathVariable Long idEquipement) {
         return vehiculeMapper.toDto(vehiculeService.ajouteEquipement(id, idEquipement));
+    }
+
+    @PostMapping("/findByTarif")
+    public List<VehiculeDto> findByTarifMin(@RequestParam BigDecimal tarif) {
+        return vehiculeMapper.toDtoList(vehiculeService.findByTarifMin(tarif));
     }
 
 

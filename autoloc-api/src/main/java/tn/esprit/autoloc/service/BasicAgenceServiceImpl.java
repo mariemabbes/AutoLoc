@@ -80,4 +80,14 @@ public class BasicAgenceServiceImpl implements IAgenceService {
     public Agence updateAvecEmployes(Long id, Agence agence) {
         return null;
     }
+
+    @Override
+    public Agence findByNom(String nom) {
+        return null;
+    }
+
+    @Override
+    public List<Agence> findByAdresseContaining(String adresse) {
+        return List.of();
+    }
 }

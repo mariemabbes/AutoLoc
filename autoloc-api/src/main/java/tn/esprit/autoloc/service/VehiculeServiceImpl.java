@@ -9,6 +9,8 @@ import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
+import java.math.BigDecimal;
+import java.util.List;
 
 @Service
 public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> implements IVehiculeService {
@@ -98,5 +100,14 @@ public class VehiculeServiceImpl extends GenericServiceImpl<Vehicule, Long> impl
                 .orElseThrow(() -> new ResourceNotFoundException("Equipement", idEquipement.toString()));
         vehicule.getEquipements().add(equipement);
         return vehicule;
+    }
+
+    private IVehiculeRepository getRepository() {
+        return (IVehiculeRepository) repository;
+    }
+
+    @Override
+    public List<Vehicule> findByTarifMin(BigDecimal tarif) {
+        return getRepository().findByTarifJournalierGreaterThanEqualOrderByTarifJournalierDesc(tarif);
     }
 }
