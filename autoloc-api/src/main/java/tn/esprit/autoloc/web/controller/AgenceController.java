@@ -11,6 +11,7 @@ import tn.esprit.autoloc.calcul.VehiculeOffre;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.dto.AgenceAvecEmployesRequest;
 import tn.esprit.autoloc.dto.AgenceRequest;
+import tn.esprit.autoloc.repository.AgenceVehiculeCountDto;
 import tn.esprit.autoloc.service.IAgenceService;
 import tn.esprit.autoloc.service.IAgenceSimulationService;
 import tn.esprit.autoloc.web.dto.AgenceDto;
@@ -78,5 +79,10 @@ public class AgenceController {
     @PostMapping("/findByAdresse")
     public List<AgenceDto> findByAdresse(@RequestParam String adresse) {
         return agenceMapper.toDtoList(agenceService.findByAdresseContaining(adresse));
+    }
+
+    @GetMapping("/nb-vehicules")
+    public List<AgenceVehiculeCountDto> findAgencesAvecNbVehicules() {
+        return agenceService.findAgencesAvecNbVehicules();
     }
 }

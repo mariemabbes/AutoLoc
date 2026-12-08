@@ -63,4 +63,9 @@ public class ContratController {
     public void delete(@PathVariable Long id) {
         contratService.deleteById(id);
     }
+
+    @GetMapping("/annee-en-cours")
+    public List<ContratDto> findContratsAnneeEnCours() {
+        return contratMapper.toDtoList(contratService.findContratsAnneeEnCours());
+    }
 }

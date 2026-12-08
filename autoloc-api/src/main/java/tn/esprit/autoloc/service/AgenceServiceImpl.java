@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service;
 
 import org.springframework.context.annotation.Primary;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -10,6 +11,11 @@ import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Employe;
 import tn.esprit.autoloc.exception.MultipleChoicesException;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.io.AgenceReporterFactory;
+import tn.esprit.autoloc.io.IAgenceReporter;
+import tn.esprit.autoloc.io.ReportBehavior;
+import tn.esprit.autoloc.io.ReportType;
+import tn.esprit.autoloc.repository.AgenceVehiculeCountDto;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 
 import java.util.ArrayList;
@@ -62,7 +68,7 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long>
     public boolean hasVehicules(Long id) {
         return !findById(id).getVehicules().isEmpty();
     }
-
+    @ReportBehavior(type = ReportType.HYBRID)
     @Override
     public String simuler(Agence agence, int nbJours, VehiculeOffre offre) {
         return "";
@@ -105,5 +111,33 @@ public class AgenceServiceImpl extends GenericServiceImpl<Agence, Long>
     @Override
     public List<Agence> findByAdresseContaining(String adresse) {
         return getRepository().findByAdresseContaining(adresse);
+    }
+
+    @Override
+    public List<AgenceVehiculeCountDto> findAgencesAvecNbVehicules() {
+        return getRepository().findAgencesAvecNbVehicules();
+    }
+
+    @Override
+    @ReportBehavior(type = ReportType. LOGGER)
+    @Scheduled(fixedRate = 15000)
+    public void checkEffectifEmployes() {
+        IAgenceReporter reporter = AgenceReporterFactory.createReport(this);
+
+        reporter.putHeader("la verification de l'effectif est en cours ...");
+
+        List<AgenceVehiculeCountDto> agences = getRepository().findAgencesAvecNbEmployes();
+        for (AgenceVehiculeCountDto dto : agences) {
+            int effectifDeclare = dto.getEffectif() != null ? dto.getEffectif() : 0;
+            long nbEmployesReel = dto.getNbEmployes() != null ? dto.getNbEmployes() : 0L;
+            if (effectifDeclare != nbEmployesReel) {
+                reporter.putEffectif(
+                        "Incohérence pour l'agence " + dto.getNom()
+                                + " (id=" + dto.getIdAgence() + ") : effectif=" + effectifDeclare
+                                + ", nbEmployes=" + nbEmployesReel
+                );
+            }
+        }
+
     }
 }
